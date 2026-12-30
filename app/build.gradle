@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Clé et mot de passe fournis par les secrets GitHub (voir le fichier de fabrication).
+def ksPass = System.getenv('KEYSTORE_PASSWORD') ?: ''
+
+def code = (System.getenv('VERSION_CODE') ?: '1') as int
+
+android {
+    namespace 'com.kodeshlahashem.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.kodeshlahashem.app'
+        minSdk 24
+        targetSdk 36
+        versionCode code
+        versionName "1.0.${code}"
+    }
+
+    signingConfigs {
+        release {
+            storeFile rootProject.file('signing/upload.jks')
+            storePassword ksPass
+            keyAlias 'upload'
+            keyPassword ksPass
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
