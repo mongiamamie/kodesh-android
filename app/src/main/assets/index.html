@@ -2423,6 +2423,9 @@ body:has(#rashi:not([hidden])):not(:has(.page:not([hidden]))) #topbar { z-index:
   color: color-mix(in srgb, var(--c) 85%, var(--ink)); direction: ltr; }
 #home .gate .gx-he, #home .gate > span, #home .gate .gx-ou { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { #home .gate .aqx-eau, #home .gate .aqx-p, #home .gate .aqx-b, #home .gate .aqx-a { animation: none !important; } #home .gate .aqx-b { opacity: .7; } }
+#tal-menu li.tal-dl { opacity: .55; animation: talDl 1s ease-in-out infinite alternate; }
+@keyframes talDl { from { opacity: .35; } to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { #tal-menu li.tal-dl { animation: none; } }
 #hx-band { cursor: pointer; }
 #hx-band:focus-visible { outline: 2px solid var(--sky-ink); outline-offset: -4px; }
 #zm-page .sid-head .sid-title { flex: 1; text-align: center; font-size: 20px; font-weight: 700; }
@@ -4003,7 +4006,7 @@ function renderTalMenu() {
 }
 async function renderTalBook(id) {
   if (!TAL_CACHE[id]) {
-    showToast('מוריד מסכת…', 1800);
+    showToast('מוריד את המסכת… (רק בפעם הראשונה)', 120000);
     let b = null;
     try {
       if (window.caches) {
@@ -4023,8 +4026,9 @@ async function renderTalBook(id) {
         } catch (e) { /* session seulement */ }
       }
     }
-    if (!b) { showToast('ההורדה נכשלה — בדוק את החיבור', 2400); return; }
+    if (!b) { showToast('אין חיבור לאינטרנט — הפתיחה הראשונה של מסכת דורשת חיבור', 5000); return; }
     TAL_CACHE[id] = b;
+    showToast('המסכת נשמרה במכשיר ✓', 1400);
   }
   const d = TAL_CACHE[id];
   talCur = d; talCur.id = id; talView = 'read';
@@ -6710,7 +6714,11 @@ function wireUI() {
   };
   document.getElementById('tal-menu').addEventListener('click', e => {
     const li = e.target.closest('[data-mas]');
-    if (li) renderTalBook(li.dataset.mas).then(() => pushBack('talread'));
+    if (!li || li.classList.contains('tal-dl')) return;
+    li.classList.add('tal-dl');
+    renderTalBook(li.dataset.mas)
+      .then(() => { if (talView === 'read' && talCur && talCur.id === li.dataset.mas) pushBack('talread'); })
+      .finally(() => li.classList.remove('tal-dl'));
   });
   document.getElementById('tal-strip').addEventListener('click', e => {
     const b = e.target.closest('[data-daf]');
@@ -7053,7 +7061,7 @@ init().catch(err => {
 
   // déjà installée, déjà refusée, ou reportée il y a moins de 5 jours -> rien
   const s = state();
-  if (isStandalone() || s === 'done') return;
+  return;   // invitation d'installation retirée : l'appli est sur Google Play
   if (s.startsWith('later:')) {
     const t = +s.slice(6);
     if (Date.now() - t < 5 * 86400000) return;
@@ -8219,6 +8227,7 @@ window.SAGES_DB = {
 (function () {
   // date au format ISO ; on enrichira cette liste au fil des versions
   const LOG = [
+    { d: '2026-12-31', c: 'Application', fr: '<b>קודש לה׳ devient une application Android</b>. L\'invitation « Installer » disparaît, et l\'appli n\'envoie plus aucun journal d\'usage. Talmud : la première ouverture d\'une מסכת affiche le téléchargement, et un message clair s\'il n\'y a pas de connexion.', he: 'קודש לה׳ הפכה לאפליקציית אנדרואיד. הוסרה ההזמנה להתקנה, והאפליקציה אינה שולחת עוד נתוני שימוש. תלמוד: בפתיחה הראשונה של מסכת מוצגת ההורדה, והודעה ברורה כשאין חיבור.' },
     { d: '2026-12-30', c: 'Accueil', fr: '<b>L\'aquarium revient</b> : au milieu de la ligne de chaque livre, l\'eau monte avec le temps d\'étude du jour (pleine à 60 min), un poisson par tranche de 10 minutes. Le temps est compté comme avant, écran allumé, dans les pages de lecture.', he: 'האקווריום חזר' },
     { d: '2026-12-30', c: 'Affichage', fr: 'Avec une autre police que <b>פרנק</b>, le petit trait du סילוק / מתג est retiré dans tous les livres : ces polices le placent au milieu du צירי ou du סגול, et on le prenait pour un קמץ.', he: 'הסרת המתג בגופנים שאינם פרנק' },
     { d: '2026-12-30', c: 'חומש', fr: 'En mode <b>ניקוד</b>, le petit trait du סילוק / מתג est retiré : collé au צירי ou au סגול, il ressemblait à un קמץ. Dans le תיקון קוראים, il s\'affiche en rouge avec les טעמים.', he: 'במצב ניקוד הוסר המתג' },
@@ -10369,147 +10378,8 @@ window.SID_RUBRIQUES = {
 })();
 </script>
 <script>
-/* ═══════════ קודש לה׳ · journal d'usage (anonyme) ═══════════ */
-(function () {
-  // ─────────── à renseigner ───────────
-  // relais par courriel (FormSubmit) — aucune inscription, l'adresse suffit
-  const MAIL = 'isacbentura@gmail.com';
-  const ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;
-  const W3F_KEY = '';
-  // ────────────────────────────────────
-
-  const KEY = 'usageLog', IDK = 'usageId', SENT = 'usageSent', OPT = 'usageOpt';
-  const MAX = 400;                       // taille maximale du journal conservé
-  const EVERY = 24 * 3600 * 1000;        // envoi au plus une fois par 24 h
-  const DUREE = 24 * 3600 * 1000;        // durée de vie d'une entrée
-
-  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
-  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignoré */ } };
-
-  // identifiant d'installation : aléatoire, sans lien avec la personne
-  function installId() {
-    let id = get(IDK, null);
-    if (!id) { id = 'k' + Math.random().toString(36).slice(2, 10); set(IDK, id); }
-    return id;
-  }
-  const optedIn = () => get(OPT, true);   // activé par défaut, désactivable dans les réglages
-
-  function plat() {
-    const ua = navigator.userAgent;
-    const os = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android'
-      : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : 'autre';
-    const inst = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-    return os + (inst ? ' · installée' : ' · navigateur');
-  }
-
-  // écarte les entrées de plus de vingt-quatre heures
-  function purger() {
-    const seuil = Date.now() - DUREE;
-    const q = get(KEY, []).filter(x => {
-      const t = Date.parse(x.t);
-      return !isNaN(t) ? t >= seuil : true;
-    });
-    set(KEY, q);
-    return q;
-  }
-  function log(ev, detail) {
-    if (!optedIn()) return;
-    const q = purger();
-    q.push({ t: new Date().toISOString().slice(0, 16), e: ev, d: detail || '' });
-    set(KEY, q.slice(-MAX));
-  }
-
-  // ─── ce qui est noté : ouvertures, bibliothèques, réglages marquants ───
-  const started = Date.now();
-  log('ouverture', plat() + ' · ' + (get('lang', 'fr') || 'fr'));
-  ['chumash', 'nakh', 'talmud', 'halakha', 'musar', 'siddur'].forEach(id => {
-    const el = document.getElementById('home-' + id);
-    if (el) el.addEventListener('click', () => log('bibliothèque', id), true);
-  });
-  ['home-news', 'home-favs', 'home-updates'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('click', () => log('page', id.replace('home-', '')), true);
-  });
-  document.querySelectorAll('[data-phon]').forEach(b =>
-    b.addEventListener('click', () => log('phonétique', b.dataset.phon), true));
-  window.addEventListener('appinstalled', () => log('installation', plat()));
-
-  function closeSession() {
-    const min = Math.round((Date.now() - started) / 60000);
-    if (min >= 1) log('session', min + ' min');
-    const st = get('study', null);
-    if (st && st.m) {
-      const total = Object.values(st.m).reduce((a, b) => a + b, 0);
-      if (total) log('étude du jour', total + ' min');
-    }
-  }
-
-  // ─── envoi ───
-  function report() {
-    const q = get(KEY, []);
-    if (!q.length) return null;
-    const lignes = q.map(x => `${x.t}  ${x.e}${x.d ? ' — ' + x.d : ''}`).join('\n');
-    return `קודש לה׳ — journal d'usage\n` +
-      `installation : ${installId()}\n` +
-      `appareil : ${plat()}\n` +
-      `événements : ${q.length}\n\n${lignes}\n`;
-  }
-
-  async function send(force) {
-    if (!optedIn()) return false;
-    if (!navigator.onLine) return false;
-    const last = get(SENT, 0);
-    if (!force && Date.now() - last < EVERY) return false;
-    const texte = report();
-    if (!texte) return false;
-    try {
-      if (W3F_KEY) {
-        const r = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: W3F_KEY,
-            subject: 'קודש לה׳ — journal d\'usage (' + installId() + ')',
-            from_name: 'Kodesh LaShem',
-            message: texte
-          })
-        });
-        if (!r.ok) return false;
-      } else if (ENDPOINT) {
-        const r = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            _subject: 'קודש לה׳ — usage (' + installId() + ')',
-            _template: 'table',
-            _captcha: 'false',
-            installation: installId(),
-            appareil: plat(),
-            message: texte
-          })
-        });
-        if (!r.ok) return false;
-      } else {
-        return false;               // aucun relais configuré : le journal reste local
-      }
-      set(SENT, Date.now());
-      set(KEY, []);                 // journal vidé après envoi réussi
-      return true;
-    } catch (e) { return false; }
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { closeSession(); send(false); }
-  });
-  window.addEventListener('pagehide', () => { closeSession(); send(false); });
-  purger();                                  // au démarrage, on élague le journal
-  setInterval(purger, 3600 * 1000);          // puis chaque heure
-  setTimeout(() => send(false), 8000);       // et une tentative peu après l'ouverture
-
-  // aucune commande dans l'interface : le journal travaille en arrière-plan
-  window.__usage = { log, send, report, installId, count: () => get(KEY, []).length };
-})();
-
+/* journal d'usage retiré : on efface ce qui restait sur l'appareil */
+['usageLog','usageId','usageSent','usageOpt'].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* ignoré */ } });
 </script>
 <script>
 (function(){ const N = {
