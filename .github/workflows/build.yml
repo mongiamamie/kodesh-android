@@ -19,8 +19,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
@@ -48,7 +46,7 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab out/kodesh-${{ github.run_number }}.aab
           cp app/build/outputs/apk/release/app-release.apk out/kodesh-${{ github.run_number }}.apk
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: kodesh-${{ github.run_number }}
           path: out/*
