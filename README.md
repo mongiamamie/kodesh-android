@@ -25,6 +25,6 @@ Garder une copie du fichier `upload.jks` et du mot de passe en lieu sûr.
 Avec la signature d'application Google Play, une clé d'envoi perdue peut être remplacée
 en contactant le support Google Play.
 
-- Nom du paquet : `com.kodeshlahashem.app`
+- Nom du paquet : `com.kodeshlahashem.com`
 - Empreinte SHA-256 de la clé d'envoi :
   `26:32:6D:00:DC:89:88:66:A4:FB:03:FE:FD:CD:3B:9F:4E:1B:DB:78:39:4E:25:62:14:74:5E:17:0E:B0:32:75`

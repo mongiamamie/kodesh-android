@@ -12,7 +12,7 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.kodeshlahashem.app'
+        applicationId 'com.kodeshlahashem.com'
         minSdk 24
         targetSdk 36
         versionCode code
