@@ -1228,35 +1228,34 @@ html[data-theme="dark"] .tree-name.tree-hit { background: hsl(48 55% 32%); }
 
 .sid-seg .ind, p.sid-seg > .ind { display: inline-block; padding-inline-start: 1.6em; }
 
-/* מצפן */
-#cmp-wrap { max-width: 420px; margin: 0 auto; padding: 18px 16px 60px; text-align: center; }
-#cmp-rose { position: relative; width: min(78vw, 320px); aspect-ratio: 1; margin: 6px auto 18px; }
-#cmp-dial, #cmp-jer { position: absolute; inset: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
-#cmp-dial svg, #cmp-jer svg { width: 100%; height: 100%; overflow: visible; }
-.cmp-ring { fill: var(--card); stroke: var(--tekhelet); stroke-width: 2; }
-.cmp-ring2 { fill: none; stroke: var(--line); stroke-width: 1; }
-.cmp-ticks line { stroke: var(--brass); stroke-width: 2.5; stroke-linecap: round; }
-.cmp-n { fill: var(--tekhelet); font-size: 26px; font-weight: 700; text-anchor: middle; font-family: var(--hebfont); }
-.cmp-c { fill: var(--brass); font-size: 18px; text-anchor: middle; font-family: var(--hebfont); }
-.cmp-needle-n { fill: var(--tekhelet); }
-.cmp-needle-s { fill: var(--line); }
-.cmp-jer-arrow { fill: #d9b44a; stroke: #b3902f; stroke-width: 1.5; stroke-linejoin: round; }
-.cmp-hub { fill: #d9b44a; stroke: var(--card); stroke-width: 2; }
-.cmp-jer-lbl {
-  position: absolute; inset-inline: 0; top: -4px; text-align: center;
-  font-family: var(--hebfont); font-size: 13px; color: #b3902f;
-}
-.cmp-info { font-family: var(--hebfont); font-size: 22px; color: var(--tekhelet); margin: 0 0 6px; line-height: 1.5; }
-.cmp-info .cmp-dist { font-size: 15px; color: var(--brass); }
-.cmp-state { font-size: 13px; color: var(--brass); margin: 0 0 4px; font-family: var(--hebfont); }
-.cmp-err { font-size: 13px; color: #a8536b; margin: 0 0 8px; font-family: var(--hebfont); min-height: 1em; }
-.cmp-btns { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
-.cmp-btns button {
-  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink);
-  font-family: var(--hebfont); font-size: 15px; padding: 9px 16px; cursor: pointer;
-}
-.cmp-note { font-size: 12px; color: var(--brass); font-family: var(--hebfont); line-height: 1.6; }
+/* מצפן ירושלים — instrument */
 #compass-page { z-index: 70; }
+#cmp-wrap { max-width: 440px; margin: 0 auto; padding: 10px 16px 64px; text-align: center; font-family: var(--hebfont); }
+#cmp-head { margin: 4px 0 2px; line-height: 1; }
+#cmp-deg { font-family: system-ui, sans-serif; font-size: 52px; font-weight: 300; letter-spacing: -1px; color: var(--ink); font-variant-numeric: tabular-nums; direction: ltr; }
+#cmp-card { font-size: 17px; color: var(--brass); margin-top: 6px; }
+#cmp-rose { position: relative; width: min(86vw, 340px); aspect-ratio: 1; margin: 14px auto 12px; border-radius: 50%;
+  box-shadow: 0 18px 40px -18px #0a1126aa, 0 2px 6px #0003; transition: box-shadow .35s ease; }
+#cmp-rose.ok { box-shadow: 0 0 0 5px #ffcf5a40, 0 0 46px 10px #ffcf5a70, 0 18px 40px -18px #0a1126aa; }
+#cmp-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.cmp-guide { font-size: 19px; color: var(--ink); margin: 2px 0 14px; min-height: 1.4em; transition: color .3s; }
+.cmp-guide.ok { color: #b3862a; font-weight: 700; }
+.cmp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
+.cmp-cards div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 9px 6px 8px; min-width: 0; }
+.cmp-cards span { display: block; font-size: 12px; color: var(--brass); margin-bottom: 3px; }
+.cmp-cards b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-err { font-size: 13px; color: #a8536b; margin: 0 0 8px; min-height: 1em; }
+#cmp-calib { display: flex; align-items: center; gap: 12px; text-align: start; background: var(--card); border: 1px dashed var(--brass);
+  border-radius: 14px; padding: 10px 12px; margin: 0 0 12px; font-size: 14px; color: var(--ink); }
+#cmp-calib[hidden] { display: none; }
+#cmp-calib svg { flex: none; width: 54px; height: 32px; }
+#cmp-calib svg path { fill: none; stroke: var(--brass); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 6; animation: cmp8 1.6s linear infinite; }
+@keyframes cmp8 { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { #cmp-calib svg path { animation: none; } #cmp-rose { transition: none; } }
+.cmp-btns { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+.cmp-btns button { border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink);
+  font-family: var(--hebfont); font-size: 15px; padding: 9px 16px; cursor: pointer; }
+.cmp-note { font-size: 12px; color: var(--brass); line-height: 1.6; }
 
 
 #cmp-city {
@@ -2730,42 +2729,25 @@ body:has(#rashi:not([hidden])):not(:has(.page:not([hidden]))) #topbar { z-index:
     <span class="sid-title">מצפן ירושלים</span>
   </header>
   <div id="cmp-wrap">
-    <div id="cmp-rose">
-      <div id="cmp-dial">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="94" class="cmp-ring"/>
-          <circle cx="100" cy="100" r="72" class="cmp-ring2"/>
-          <g class="cmp-ticks">
-            <line x1="100" y1="8" x2="100" y2="22"/><line x1="100" y1="178" x2="100" y2="192"/>
-            <line x1="8" y1="100" x2="22" y2="100"/><line x1="178" y1="100" x2="192" y2="100"/>
-            <line x1="35" y1="35" x2="45" y2="45"/><line x1="165" y1="35" x2="155" y2="45"/>
-            <line x1="35" y1="165" x2="45" y2="155"/><line x1="165" y1="165" x2="155" y2="155"/>
-          </g>
-          <text x="100" y="42" class="cmp-n">צ</text>
-          <text x="100" y="168" class="cmp-c">ד</text>
-          <text x="38" y="106" class="cmp-c">מע</text>
-          <text x="162" y="106" class="cmp-c">מז</text>
-          <polygon points="100,26 108,100 92,100" class="cmp-needle-n"/>
-          <polygon points="100,174 108,100 92,100" class="cmp-needle-s"/>
-        </svg>
-      </div>
-      <div id="cmp-jer" hidden>
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <polygon points="100,14 110,52 100,44 90,52" class="cmp-jer-arrow"/>
-          <circle cx="100" cy="100" r="6" class="cmp-hub"/>
-        </svg>
-        <span class="cmp-jer-lbl">ירושלים</span>
-      </div>
+    <div id="cmp-head"><div id="cmp-deg">—</div><div id="cmp-card">מצפן</div></div>
+    <div id="cmp-rose"><svg id="cmp-svg" viewBox="0 0 320 320" aria-hidden="true"></svg></div>
+    <p id="cmp-guide" class="cmp-guide" aria-live="polite"></p>
+    <div class="cmp-cards">
+      <div><span>כיוון ירושלים</span><b id="cmp-bear">—</b></div>
+      <div><span>מרחק</span><b id="cmp-dist">—</b></div>
+      <div><span>מיקום</span><b id="cmp-where">—</b></div>
     </div>
-    <p id="cmp-info" class="cmp-info">…</p>
-    <p id="cmp-state" class="cmp-state"></p>
+    <div id="cmp-calib" hidden>
+      <svg viewBox="0 0 54 32" aria-hidden="true"><path d="M27 16 C 19 4, 4 4, 4 16 S 19 28, 27 16 S 35 4, 50 16 S 35 28, 27 16"/></svg>
+      <span>כדי לדייק את המצפן, הזיזו את הטלפון באוויר בתנועת 8, הרחק ממתכת וממגנטים.</span>
+    </div>
     <p id="cmp-err" class="cmp-err"></p>
     <select id="cmp-city" aria-label="בחירת עיר"></select>
     <div class="cmp-btns">
       <button id="cmp-retry">אתר מיקום</button>
       <button id="cmp-manual">הזנה ידנית</button>
     </div>
-    <p class="cmp-note">החץ המוזהב מצביע אל הכותל · הרוזטה מסתובבת עם המכשיר</p>
+    <p class="cmp-note">החזיקו את הטלפון שטוח, או זקוף מולכם · כשהסמן המוזהב מגיע לקו האדום, אתם פונים לכותל</p>
   </div>
 </div>
 
@@ -8046,14 +8028,116 @@ window.SAGES_DB = {
 
 </script>
 <script>
-/* ═══════════ קודש לה׳ · מצפן · direction de Jérusalem ═══════════ */
+/* ═══════════ קודש לה׳ · capteur d'orientation partagé (boussole, viseur de la Lune) ═══════════
+   Fournit la matrice appareil → terre (repère est, nord, haut), quelle que soit la source :
+   AbsoluteOrientationSensor (Android récent), deviceorientationabsolute (Android),
+   webkitCompassHeading (iPhone), ou à défaut deviceorientation relatif (signalé comme imprécis). */
+(function () {
+  const rad = Math.PI / 180;
+  let R = null, source = null, last = 0, actifs = 0, capteur = null, decalIOS = null, precision = null;
+  const abonnes = new Set();
+
+  function matriceEuler(a, b, g) {
+    const cA = Math.cos(a), sA = Math.sin(a), cB = Math.cos(b), sB = Math.sin(b), cG = Math.cos(g), sG = Math.sin(g);
+    return [[cA * cG - sA * sB * sG, -sA * cB, cA * sG + sA * sB * cG],
+            [sA * cG + cA * sB * sG, cA * cB, sA * sG - cA * sB * cG],
+            [-cB * sG, sB, cB * cG]];
+  }
+  function matriceQuat(q) {
+    const [x, y, z, w] = q;
+    return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]];
+  }
+  const rang = { sensor: 3, ios: 3, abs: 2, rel: 1 };
+  function publier(M, src) {
+    const now = Date.now();
+    // une source moins fiable ne remplace pas une meilleure qui répond encore
+    if (source && rang[src] < rang[source] && now - last < 1500) return;
+    R = M; source = src; last = now;
+    abonnes.forEach(f => { try { f(); } catch (e) { /* abonné fautif */ } });
+  }
+  function surOrientation(ev) {
+    if (typeof ev.alpha !== 'number' || typeof ev.beta !== 'number' || Number.isNaN(ev.alpha)) return;
+    const g = (ev.gamma || 0) * rad, b = ev.beta * rad;
+    if (typeof ev.webkitCompassHeading === 'number' && !Number.isNaN(ev.webkitCompassHeading)) {
+      // iPhone : alpha relatif, recalé sur le cap magnétique (moyenne glissante du décalage)
+      const off = ((360 - ev.webkitCompassHeading - ev.alpha) % 360 + 360) % 360;
+      if (decalIOS == null) decalIOS = off;
+      else { const dd = ((off - decalIOS + 540) % 360) - 180; decalIOS = (decalIOS + dd * 0.1 + 360) % 360; }
+      precision = typeof ev.webkitCompassAccuracy === 'number' ? ev.webkitCompassAccuracy : null;
+      publier(matriceEuler((ev.alpha + decalIOS) * rad, b, g), 'ios');
+      return;
+    }
+    const absolu = ev.type === 'deviceorientationabsolute' || ev.absolute === true;
+    publier(matriceEuler(ev.alpha * rad, b, g), absolu ? 'abs' : 'rel');
+  }
+  function angleEcran() {
+    const a = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle
+      : (typeof window.orientation === 'number' ? window.orientation : 0);
+    return ((a % 360) + 360) % 360 * rad;
+  }
+  // vecteur terre → coordonnées écran (x droite, y haut, z vers l'utilisateur)
+  function versEcran(m) {
+    if (!R) return null;
+    let dx = R[0][0] * m[0] + R[1][0] * m[1] + R[2][0] * m[2];
+    let dy = R[0][1] * m[0] + R[1][1] * m[1] + R[2][1] * m[2];
+    const dz = R[0][2] * m[0] + R[1][2] * m[1] + R[2][2] * m[2];
+    const t = angleEcran();
+    if (t) { const x = dx * Math.cos(t) + dy * Math.sin(t), y = -dx * Math.sin(t) + dy * Math.cos(t); dx = x; dy = y; }
+    return [dx, dy, dz];
+  }
+  // cap (degrés depuis le nord) : le haut de l'écran si le téléphone est à plat,
+  // la direction de la caméra s'il est tenu debout
+  function cap() {
+    if (!R) return null;
+    const t = angleEcran();
+    const haut = [-Math.sin(t), Math.cos(t), 0];
+    const h = [0, 1, 2].map(i => R[i][0] * haut[0] + R[i][1] * haut[1] + R[i][2] * haut[2]);
+    const dos = [-R[0][2], -R[1][2], -R[2][2]];
+    const v = Math.abs(h[2]) > 0.75 ? dos : h;
+    if (Math.hypot(v[0], v[1]) < 1e-3) return null;
+    return ((Math.atan2(v[0], v[1]) / rad) % 360 + 360) % 360;
+  }
+  async function demarrer() {
+    actifs++;
+    if (actifs > 1) return;
+    try {
+      const D = window.DeviceOrientationEvent;
+      if (D && typeof D.requestPermission === 'function') await D.requestPermission();
+    } catch (e) { /* refus ou geste requis */ }
+    if ('AbsoluteOrientationSensor' in window) {
+      try {
+        capteur = new window.AbsoluteOrientationSensor({ frequency: 30, referenceFrame: 'device' });
+        capteur.addEventListener('reading', () => { if (capteur && capteur.quaternion) publier(matriceQuat(capteur.quaternion), 'sensor'); });
+        capteur.addEventListener('error', () => { try { capteur.stop(); } catch (e) { /* déjà arrêté */ } capteur = null; });
+        capteur.start();
+      } catch (e) { capteur = null; }
+    }
+    window.addEventListener('deviceorientationabsolute', surOrientation, true);
+    window.addEventListener('deviceorientation', surOrientation, true);
+  }
+  function arreter() {
+    actifs = Math.max(0, actifs - 1);
+    if (actifs) return;
+    window.removeEventListener('deviceorientationabsolute', surOrientation, true);
+    window.removeEventListener('deviceorientation', surOrientation, true);
+    if (capteur) { try { capteur.stop(); } catch (e) { /* déjà arrêté */ } capteur = null; }
+    R = null; source = null; last = 0; decalIOS = null; precision = null;
+  }
+  window.__cap = {
+    demarrer, arreter, cap, versEcran,
+    abonner: f => abonnes.add(f), desabonner: f => abonnes.delete(f),
+    etat: () => ({ source, recu: last, precision, fiable: source === 'sensor' || source === 'abs' || source === 'ios' })
+  };
+})();
+
+/* ═══════════ קודש לה׳ · מצפן ירושלים — instrument ═══════════ */
 (function () {
   const KOTEL = { lat: 31.7767, lon: 35.2345 };   // Mur occidental
-  const R = 6371;                                  // rayon terrestre, km
+  const R = 6371;
   const rad = d => d * Math.PI / 180;
   const deg = r => r * 180 / Math.PI;
-
-  // relèvement initial (orthodromie) : la direction à suivre au départ
   function bearing(lat1, lon1, lat2, lon2) {
     const φ1 = rad(lat1), φ2 = rad(lat2), Δλ = rad(lon2 - lon1);
     const y = Math.sin(Δλ) * Math.cos(φ2);
@@ -8061,156 +8145,192 @@ window.SAGES_DB = {
     return (deg(Math.atan2(y, x)) + 360) % 360;
   }
   function distance(lat1, lon1, lat2, lon2) {
-    const φ1 = rad(lat1), φ2 = rad(lat2);
-    const Δφ = rad(lat2 - lat1), Δλ = rad(lon2 - lon1);
+    const φ1 = rad(lat1), φ2 = rad(lat2), Δφ = rad(lat2 - lat1), Δλ = rad(lon2 - lon1);
     const a = Math.sin(Δφ / 2) ** 2 + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) ** 2;
     return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
   }
-  const cardinal = b => {
-    const noms = ['צפון', 'צפון־מזרח', 'מזרח', 'דרום־מזרח', 'דרום', 'דרום־מערב', 'מערב', 'צפון־מערב'];
-    return noms[Math.round(b / 45) % 8];
-  };
+  const cardinal = b => ['צפון', 'צפון־מזרח', 'מזרח', 'דרום־מזרח', 'דרום', 'דרום־מערב', 'מערב', 'צפון־מערב'][Math.round(b / 45) % 8];
 
   const VILLES = [
-    ['פריז · Paris', 48.8566, 2.3522],
-    ['גארג׳ · Garges-lès-Gonesse', 48.9728, 2.4008],
-    ['סרסל · Sarcelles', 48.9947, 2.3785],
-    ['ליון · Lyon', 45.7640, 4.8357],
-    ['מרסיי · Marseille', 43.2965, 5.3698],
-    ['ניס · Nice', 43.7102, 7.2620],
-    ['שטרסבורג · Strasbourg', 48.5734, 7.7521],
-    ['טולוז · Toulouse', 43.6047, 1.4442],
-    ['בריסל · Bruxelles', 50.8476, 4.3572],
-    ['ז׳נבה · Genève', 46.2044, 6.1432],
-    ['לונדון · Londres', 51.5074, -0.1278],
-    ['מונטריאול · Montréal', 45.5019, -73.5674],
-    ['ניו יורק · New York', 40.7128, -74.0060],
-    ['קזבלנקה · Casablanca', 33.5731, -7.5898],
-    ['תוניס · Tunis', 36.8065, 10.1815],
-    ['תל אביב · Tel Aviv', 32.0853, 34.7818]
+    ['ירושלים · Jérusalem', 31.7683, 35.2137], ['תל אביב · Tel Aviv', 32.0853, 34.7818],
+    ['פריז · Paris', 48.8566, 2.3522], ['גארג׳ · Garges-lès-Gonesse', 48.9728, 2.4008],
+    ['סרסל · Sarcelles', 48.9947, 2.3785], ['ליון · Lyon', 45.7640, 4.8357],
+    ['מרסיי · Marseille', 43.2965, 5.3698], ['ניס · Nice', 43.7102, 7.2620],
+    ['שטרסבורג · Strasbourg', 48.5734, 7.7521], ['טולוז · Toulouse', 43.6047, 1.4442],
+    ['בריסל · Bruxelles', 50.8476, 4.3572], ['אנטוורפן · Anvers', 51.2194, 4.4025],
+    ['ז׳נבה · Genève', 46.2044, 6.1432], ['לונדון · Londres', 51.5074, -0.1278],
+    ['מונטריאול · Montréal', 45.5019, -73.5674], ['ניו יורק · New York', 40.7128, -74.0060],
+    ['מיאמי · Miami', 25.7617, -80.1918], ['קזבלנקה · Casablanca', 33.5731, -7.5898],
+    ['תוניס · Tunis', 36.8065, 10.1815], ['ג׳רבה · Djerba', 33.8076, 10.8451]
   ];
-  let heading = null;      // orientation de l'appareil (0 = nord)
-  let jerBearing = null;   // relèvement vers Jérusalem
-  let watchId = null;
 
-  function paint() {
-    const dial = document.getElementById('cmp-dial');
-    const jer = document.getElementById('cmp-jer');
-    if (!dial) return;
-    const h = heading == null ? 0 : heading;
-    dial.style.transform = `rotate(${-h}deg)`;                    // la rose tourne avec l'appareil
-    if (jer && jerBearing != null) {
-      jer.style.transform = `rotate(${jerBearing - h}deg)`;
-      jer.hidden = false;
+  const $ = id => document.getElementById(id);
+  let jer = null;            // relèvement vers Jérusalem
+  let cible = null;          // cap lissé (vecteur)
+  let affiche = 0;           // angle affiché (continu, sans saut 359 → 0)
+  let vx = 0, vy = 0, boucle = 0, aligne = false, ouvert = false, minuterie = 0, gps = false;
+
+  /* ---------- dessin de l'instrument (une seule fois) ---------- */
+  function construire() {
+    const svg = $('cmp-svg');
+    if (!svg || svg.dataset.ok) return;
+    svg.dataset.ok = '1';
+    const C = 160, o = [];
+    o.push(`<defs>
+      <radialGradient id="cmpFace" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#23345f"/><stop offset=".72" stop-color="#121c38"/><stop offset="1" stop-color="#0a1126"/></radialGradient>
+      <linearGradient id="cmpBez" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc92"/><stop offset=".35" stop-color="#c99a35"/><stop offset=".6" stop-color="#f0d58a"/><stop offset="1" stop-color="#8f6a1c"/></linearGradient>
+      <radialGradient id="cmpCap" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f6e3a4"/><stop offset="1" stop-color="#a77c25"/></radialGradient>
+    </defs>`);
+    o.push(`<circle cx="${C}" cy="${C}" r="157" fill="url(#cmpBez)"/>`);
+    o.push(`<circle cx="${C}" cy="${C}" r="147" fill="url(#cmpFace)"/>`);
+    o.push(`<circle cx="${C}" cy="${C}" r="147" fill="none" stroke="#00000055" stroke-width="2"/>`);
+    // cadran tournant
+    o.push(`<g id="cmp-dial">`);
+    for (let i = 0; i < 72; i++) {
+      const a = i * 5, long = i % 6 === 0 ? 15 : (i % 2 === 0 ? 9 : 5), w = i % 6 === 0 ? 2.4 : 1.3;
+      const op = i % 18 === 0 ? 1 : (i % 6 === 0 ? .85 : .55);
+      o.push(`<line x1="${C}" y1="${C - 140}" x2="${C}" y2="${C - 140 + long}" stroke="#efe4c6" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" transform="rotate(${a} ${C} ${C})"/>`);
     }
-    const st = document.getElementById('cmp-state');
-    if (st) {
-      st.textContent = heading == null
-        ? 'המצפן אינו זמין — הפנו את ראש החץ לפי מצפן רגיל'
-        : 'כיוון המכשיר: ' + Math.round(h) + '°';
+    for (let a = 30; a < 360; a += 30) {
+      if (a % 90 === 0) continue;
+      o.push(`<text x="${C}" y="${C - 111}" transform="rotate(${a} ${C} ${C})" text-anchor="middle" font-size="12" fill="#efe4c6" fill-opacity=".7" font-family="system-ui, sans-serif">${a}</text>`);
     }
+    const lettres = [['צ', 0, '#ffcf5a', 30], ['מז', 90, '#efe4c6', 22], ['ד', 180, '#efe4c6', 24], ['מע', 270, '#efe4c6', 22]];
+    lettres.forEach(([t, a, c, s]) =>
+      o.push(`<text x="${C}" y="${C - 98}" transform="rotate(${a} ${C} ${C})" text-anchor="middle" dominant-baseline="middle" font-size="${s}" font-weight="700" fill="${c}" style="font-family:var(--hebfont)">${t}</text>`));
+    o.push(`<circle cx="${C}" cy="${C}" r="78" fill="none" stroke="#efe4c6" stroke-opacity=".14"/>`);
+    o.push(`<circle cx="${C}" cy="${C}" r="50" fill="none" stroke="#efe4c6" stroke-opacity=".08"/>`);
+    // rose des vents fine
+    for (let a = 0; a < 360; a += 45) {
+      const longue = a % 90 === 0, r = longue ? 72 : 46;
+      o.push(`<polygon points="${C},${C - r} ${C + 7},${C} ${C},${C - 12} ${C - 7},${C}" fill="#efe4c6" fill-opacity="${longue ? .16 : .09}" transform="rotate(${a} ${C} ${C})"/>`);
+    }
+    // repère de Jérusalem (sur le cadran)
+    o.push(`<g id="cmp-jm" style="display:none">
+      <path d="M${C},${C - 147} L${C + 13},${C - 122} L${C - 13},${C - 122} Z" fill="#ffcf5a" stroke="#7a5a14" stroke-width="1.2"/>
+      <circle cx="${C}" cy="${C - 130}" r="3.2" fill="#121c38"/>
+      <path d="M${C},${C - 118} L${C},${C - 30}" stroke="#ffcf5a" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    </g>`);
+    o.push(`</g>`);
+    // ligne de foi (fixe, en haut)
+    o.push(`<path d="M${C},${C - 150} L${C + 9},${C - 166} L${C - 9},${C - 166} Z" fill="#e2574c" stroke="#fff" stroke-width="1.5" transform="translate(0 18)"/>`);
+    o.push(`<line x1="${C}" y1="${C - 26}" x2="${C}" y2="${C - 62}" stroke="#e2574c" stroke-width="3" stroke-linecap="round"/>`);
+    o.push(`<circle cx="${C}" cy="${C}" r="22" fill="#0a1126" stroke="url(#cmpBez)" stroke-width="3"/>`);
+    o.push(`<circle cx="${C}" cy="${C}" r="7" fill="url(#cmpCap)"/>`);
+    svg.innerHTML = o.join('');
   }
 
-  function setPos(lat, lon) {
-    jerBearing = bearing(lat, lon, KOTEL.lat, KOTEL.lon);
+  /* ---------- position ---------- */
+  function nomCourt(n) { return String(n || '').split('·')[0].trim(); }
+  function setPos(lat, lon, nom) {
+    jer = bearing(lat, lon, KOTEL.lat, KOTEL.lon);
     const d = distance(lat, lon, KOTEL.lat, KOTEL.lon);
-    const info = document.getElementById('cmp-info');
-    if (info) {
-      info.innerHTML =
-        `<b>${Math.round(jerBearing)}°</b> · ${cardinal(jerBearing)}<br>` +
-        `<span class="cmp-dist">${Math.round(d).toLocaleString('he-IL')} ק״מ עד ירושלים</span>`;
-    }
-    paint();
+    $('cmp-bear').textContent = Math.round(jer) + '° · ' + cardinal(jer);
+    $('cmp-dist').textContent = d < 1 ? 'כאן' : Math.round(d).toLocaleString('he-IL') + ' ק״מ';
+    $('cmp-where').textContent = nom ? nomCourt(nom) : lat.toFixed(2) + ', ' + lon.toFixed(2);
+    const jm = $('cmp-jm');
+    if (jm) { jm.style.display = ''; jm.setAttribute('transform', `rotate(${jer} 160 160)`); }
+    peindre(true);
   }
-
-  function onOrient(e) {
-    let h = null;
-    if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;      // iOS
-    else if (e.absolute && typeof e.alpha === 'number') h = (360 - e.alpha) % 360;   // Android
-    else if (typeof e.alpha === 'number') h = (360 - e.alpha) % 360;
-    if (h != null && !Number.isNaN(h)) { heading = h; paint(); }
-  }
-
-  const secure = () => window.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost';
-
-  async function start() {
-    const err = document.getElementById('cmp-err');
-    const msgs = [];
-    if (err) err.textContent = '';
-    if (!secure()) {
-      // fichier local : le navigateur interdit GPS et magnétomètre
-      msgs.push('בקובץ מקומי הדפדפן חוסם מיקום ומצפן — בחרו עיר מהרשימה, או השתמשו בגרסת האינטרנט');
-    }
-    // 1. position
-    if (secure() && navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        p => setPos(p.coords.latitude, p.coords.longitude),
-        e => {
-          const t = e && e.code === 1 ? 'הגישה למיקום נדחתה' : 'לא ניתן לאתר את המיקום';
-          if (err) err.textContent = t + ' — בחרו עיר מהרשימה';
-        },
-        { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
-    }
-    // 2. boussole (autorisation explicite sur iPhone)
+  function posEnregistree() {
     try {
-      const DOE = window.DeviceOrientationEvent;
-      if (!DOE) msgs.push('אין חיישן מצפן במכשיר זה');
-      else {
-        if (typeof DOE.requestPermission === 'function') {
-          const res = await DOE.requestPermission();
-          if (res !== 'granted') msgs.push('הגישה למצפן נדחתה');
-        }
-        window.addEventListener('deviceorientationabsolute', onOrient, true);
-        window.addEventListener('deviceorientation', onOrient, true);
-        // si aucun relevé n'arrive en 3 s, le dire clairement
-        setTimeout(() => {
-          if (heading == null && err && !err.textContent) {
-            err.textContent = 'המצפן אינו מגיב — הכיוון מוצג במעלות מול הצפון';
-          }
-        }, 3000);
-      }
-    } catch (e) { msgs.push('המצפן אינו זמין'); }
-    if (msgs.length && err && !err.textContent) err.textContent = msgs[0];
+      const g = JSON.parse(localStorage.getItem('geo') || 'null');
+      if (g && typeof g.lat === 'number' && typeof g.lon === 'number') return g;
+    } catch (e) { /* stockage illisible */ }
+    return null;
+  }
+  function localiser() {
+    const err = $('cmp-err');
+    if (!navigator.geolocation) return;
+    gps = true;
+    navigator.geolocation.getCurrentPosition(
+      p => { gps = false; setPos(p.coords.latitude, p.coords.longitude, 'המיקום שלי'); if (err) err.textContent = ''; },
+      e => {
+        gps = false;
+        if (jer == null && err) err.textContent = (e && e.code === 1 ? 'הגישה למיקום נדחתה' : 'לא ניתן לאתר את המיקום') + ' — בחרו עיר מהרשימה';
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
-  function open() {
-    document.getElementById('compass-page').hidden = false;
-    paint();
+  /* ---------- cap ---------- */
+  function surCapteur() {
+    const h = window.__cap.cap();
+    if (h == null) return;
+    const k = 0.18;                                  // lissage sur le vecteur (pas de saut à 0°)
+    vx += (Math.sin(rad(h)) - vx) * k; vy += (Math.cos(rad(h)) - vy) * k;
+    cible = (deg(Math.atan2(vx, vy)) + 360) % 360;
+  }
+  function peindre(force) {
+    const dial = $('cmp-dial');
+    if (!dial) return;
+    const h = cible == null ? 0 : cible;
+    // approche douce de l'angle affiché, toujours par le plus court chemin
+    const delta = ((h - affiche % 360) + 540) % 360 - 180;
+    affiche += force ? delta : delta * 0.25;
+    dial.setAttribute('transform', `rotate(${-affiche} 160 160)`);
+    const st = window.__cap.etat();
+    $('cmp-deg').textContent = cible == null ? '—' : Math.round(h) + '°';
+    $('cmp-card').textContent = cible == null ? 'מצפן' : cardinal(h);
+    const guide = $('cmp-guide'), rose = $('cmp-rose');
+    let ok = false;
+    if (jer == null) guide.textContent = 'מאתר את מיקומכם…';
+    else if (cible == null) guide.textContent = `ירושלים ב־${Math.round(jer)}° מהצפון (${cardinal(jer)})`;
+    else {
+      const diff = ((jer - h) + 540) % 360 - 180;
+      ok = Math.abs(diff) <= 4;
+      guide.textContent = ok ? '✓ אתם פונים לירושלים'
+        : `סובבו ${Math.round(Math.abs(diff))}° ${diff > 0 ? 'ימינה' : 'שמאלה'}`;
+    }
+    guide.classList.toggle('ok', ok);
+    rose.classList.toggle('ok', ok);
+    if (ok && !aligne && navigator.vibrate) navigator.vibrate(60);
+    aligne = ok;
+    const calib = $('cmp-calib');
+    const besoin = st.recu && (!st.fiable || (st.precision != null && st.precision > 25));
+    if (calib) calib.hidden = !besoin;
+  }
+  function animer() {
+    boucle = requestAnimationFrame(animer);
+    peindre(false);
+  }
+
+  async function open() {
+    construire();
+    $('compass-page').hidden = false;
     if (typeof pushBack === 'function') pushBack('compass');
-    start();
+    ouvert = true; cible = null; vx = 0; vy = 0; aligne = false;
+    const err = $('cmp-err'); if (err) err.textContent = '';
+    const g = posEnregistree();
+    if (g) setPos(g.lat, g.lon, g.nom || 'המיקום שנבחר');
+    if (!g || g.mode !== 'ville') localiser();
+    window.__cap.abonner(surCapteur);
+    await window.__cap.demarrer();
+    cancelAnimationFrame(boucle); animer();
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => {
+      if (ouvert && cible == null && err && !err.textContent) err.textContent = 'חיישן המצפן אינו מגיב במכשיר זה — הכיוון מוצג במעלות מול הצפון';
+    }, 3500);
   }
   function close(viaBack) {
-    const p = document.getElementById('compass-page');
+    const p = $('compass-page');
     if (!p || p.hidden) return false;
-    p.hidden = true;
-    window.removeEventListener('deviceorientationabsolute', onOrient, true);
-    window.removeEventListener('deviceorientation', onOrient, true);
-    if (watchId != null && navigator.geolocation) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    p.hidden = true; ouvert = false;
+    cancelAnimationFrame(boucle); clearTimeout(minuterie);
+    window.__cap.desabonner(surCapteur);
+    window.__cap.arreter();
     if (!viaBack && typeof consumeBack === 'function') consumeBack();
     return true;
   }
 
-  const sel = document.getElementById('cmp-city');
+  const sel = $('cmp-city');
   if (sel) {
-    sel.innerHTML = '<option value="">— בחרו עיר —</option>' +
-      VILLES.map((v, i) => `<option value="${i}">${v[0]}</option>`).join('');
-    sel.onchange = () => {
-      const v = VILLES[+sel.value];
-      if (v) {
-        setPos(v[1], v[2]);
-        const err = document.getElementById('cmp-err');
-        if (err) err.textContent = '';
-      }
-    };
+    sel.innerHTML = '<option value="">— בחרו עיר —</option>' + VILLES.map((v, i) => `<option value="${i}">${v[0]}</option>`).join('');
+    sel.onchange = () => { const v = VILLES[+sel.value]; if (v) { setPos(v[1], v[2], v[0]); $('cmp-err').textContent = ''; } };
   }
-  const entry = document.getElementById('news-compass');
-  if (entry) entry.onclick = open;
-  const x = document.getElementById('cmp-close');
-  if (x) x.onclick = () => close(false);
-  const again = document.getElementById('cmp-retry');
-  if (again) again.onclick = start;
-  // saisie manuelle d'une position (si le GPS est refusé)
-  const man = document.getElementById('cmp-manual');
+  const entry = $('news-compass'); if (entry) entry.onclick = open;
+  const x = $('cmp-close'); if (x) x.onclick = () => close(false);
+  const again = $('cmp-retry'); if (again) again.onclick = () => { $('cmp-err').textContent = ''; localiser(); };
+  const man = $('cmp-manual');
   if (man) man.onclick = () => {
     const v = prompt('קו רוחב, קו אורך (למשל 48.97, 2.40)');
     if (!v) return;
@@ -8227,6 +8347,7 @@ window.SAGES_DB = {
 (function () {
   // date au format ISO ; on enrichira cette liste au fil des versions
   const LOG = [
+    { d: '2026-12-31', c: 'Outils', fr: '<b>Nouvelle boussole de Jérusalem</b> : un vrai instrument (cadran gradué qui tourne, ligne de foi rouge, repère doré du Kotel), un capteur plus précis et lissé, fonctionnant téléphone à plat ou debout, un signal quand on est face à Jérusalem, et une aide au calibrage. <b>Trouver la Lune</b> : même capteur, horizon et points cardinaux dessinés, la Lune avec sa vraie phase, et un ciel de nuit si la caméra est indisponible.', he: 'מצפן ירושלים חדש: לוח מסתובב, קו כיוון, סימון הכותל, חיישן מדויק ויציב, רטט כשפונים לירושלים ועזרה בכיול. איתור הלבנה: אותו חיישן, אופק וכיווני השמים, הירח עם המופע האמיתי.' },
     { d: '2026-12-31', c: 'Application', fr: '<b>קודש לה׳ devient une application Android</b>. L\'invitation « Installer » disparaît, et l\'appli n\'envoie plus aucun journal d\'usage. Talmud : la première ouverture d\'une מסכת affiche le téléchargement, et un message clair s\'il n\'y a pas de connexion.', he: 'קודש לה׳ הפכה לאפליקציית אנדרואיד. הוסרה ההזמנה להתקנה, והאפליקציה אינה שולחת עוד נתוני שימוש. תלמוד: בפתיחה הראשונה של מסכת מוצגת ההורדה, והודעה ברורה כשאין חיבור.' },
     { d: '2026-12-30', c: 'Accueil', fr: '<b>L\'aquarium revient</b> : au milieu de la ligne de chaque livre, l\'eau monte avec le temps d\'étude du jour (pleine à 60 min), un poisson par tranche de 10 minutes. Le temps est compté comme avant, écran allumé, dans les pages de lecture.', he: 'האקווריום חזר' },
     { d: '2026-12-30', c: 'Affichage', fr: 'Avec une autre police que <b>פרנק</b>, le petit trait du סילוק / מתג est retiré dans tous les livres : ces polices le placent au milieu du צירי ou du סגול, et on le prenait pour un קמץ.', he: 'הסרת המתג בגופנים שאינם פרנק' },
@@ -15944,7 +16065,7 @@ window.MUS_FR = {"mesillat": {"0": ["L'auteur a dit : ce livre, je ne l'ai pas c
 #lune-viseur { position: fixed; inset: 0; z-index: 9800; background: #05070d; color: #fff; overflow: hidden; direction: ltr; font-family: system-ui, sans-serif; }
 #lune-viseur[hidden] { display: none; }
 #lv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#lv-ciel { position: absolute; inset: 0; pointer-events: none; }
+#lv-ciel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 #lv-haut { position: absolute; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top) + 10px) 14px 12px; background: linear-gradient(#000c, #0000); display: flex; align-items: flex-start; gap: 10px; }
 #lv-info { flex: 1; font-size: 15px; line-height: 1.4; text-shadow: 0 1px 3px #000; }
 #lv-info b { font-size: 17px; }
@@ -15970,13 +16091,23 @@ window.MUS_FR = {"mesillat": {"0": ["L'auteur a dit : ce livre, je ne l'ai pas c
   function lune(date, lat, lon) {
     const d = jours(date), lw = rad * -lon, phi = rad * lat;
     const L = rad * (218.316 + 13.176396 * d), M = rad * (134.963 + 13.064993 * d), F = rad * (93.272 + 13.229350 * d);
-    const l = L + rad * 6.289 * Math.sin(M), b = rad * 5.128 * Math.sin(F);
+    const l = L + rad * 6.289 * Math.sin(M), b = rad * 5.128 * Math.sin(F), dist = 385001 - 20905 * Math.cos(M);
     const ra = ascDroite(l, b), dec = declin(l, b);
     const H = rad * (280.16 + 360.9856235 * d) - lw - ra;
     let h = Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H));
+    h -= Math.asin(6378 / dist) * Math.cos(h);                                     // parallaxe (~1°)
     if (h > 0) h += 0.0002967 / Math.tan(h + 0.00312536 / (h + 0.08901179));    // réfraction
     const az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(dec) * Math.cos(phi)) + Math.PI;
     return { az: (az + 2 * Math.PI) % (2 * Math.PI), h };
+  }
+  // fraction éclairée et sens (croissante / décroissante)
+  function phase(date) {
+    const d = jours(date);
+    const Ms = rad * (357.5291 + 0.98560028 * d), Ls = Ms + rad * (1.9148 * Math.sin(Ms) + 0.02 * Math.sin(2 * Ms) + 102.9372) + Math.PI;
+    const L = rad * (218.316 + 13.176396 * d), M = rad * (134.963 + 13.064993 * d);
+    const l = L + rad * 6.289 * Math.sin(M);
+    const el = ((l - Ls) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    return { f: (1 - Math.cos(el)) / 2, croissante: el < Math.PI };
   }
   // prochain lever : pas de 10 min sur 36 h, puis interpolation
   function lever(date, lat, lon) {
@@ -15990,51 +16121,51 @@ window.MUS_FR = {"mesillat": {"0": ["L'auteur a dit : ce livre, je ne l'ai pas c
   }
   const vec = (az, h) => [Math.cos(h) * Math.sin(az), Math.cos(h) * Math.cos(az), Math.sin(h)];   // est, nord, haut
   const POINTS = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'];
+  const ABR = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
   const point = az => POINTS[Math.round(((az / rad) % 360) / 45) % 8];
 
   const page = document.getElementById('lune-viseur');
   const video = document.getElementById('lv-video'), ciel = document.getElementById('lv-ciel');
   const info = document.getElementById('lv-info'), bas = document.getElementById('lv-bas');
-  let flux = null, boucle = 0, L = null, M = null, calcule = 0, ori = null, absolu = false, decalIOS = null, visee = false, recu = false;
+  let flux = null, boucle = 0, L = null, M = null, P = null, calcule = 0, visee = false, camera = false;
+  let sx = 0, sy = 0, sz = -1, lisse = false;
 
   function lieu() {
-    try { if (window.__feteDetail && window.__feteDetail.lieu) return window.__feteDetail.lieu(); } catch (err) {}
+    try {
+      const g = JSON.parse(localStorage.getItem('geo') || 'null');
+      if (g && typeof g.lat === 'number' && typeof g.lon === 'number') return g;
+    } catch (err) { /* stockage illisible */ }
+    try { if (window.__feteDetail && window.__feteDetail.lieu) return window.__feteDetail.lieu(); } catch (err) { /* indisponible */ }
     return { lat: 48.9728, lon: 2.4008 };
   }
-
-  function onOrient(ev) {
-    if (typeof ev.alpha !== 'number' || typeof ev.beta !== 'number') return;
-    if (ev.type === 'deviceorientationabsolute' || ev.absolute) absolu = true;
-    else if (absolu) return;                                  // l'absolu prime sur le relatif
-    let a = ev.alpha;
-    if (typeof ev.webkitCompassHeading === 'number' && !Number.isNaN(ev.webkitCompassHeading)) {
-      // iPhone : alpha est relatif ; on le recale sur le cap magnétique (moyenne glissante du décalage)
-      const off = ((360 - ev.webkitCompassHeading - ev.alpha) % 360 + 360) % 360;
-      if (decalIOS == null) decalIOS = off;
-      else { let dd = ((off - decalIOS + 540) % 360) - 180; decalIOS = (decalIOS + dd * 0.1 + 360) % 360; }
-      a = ev.alpha + decalIOS;
-    }
-    ori = { a: a * rad, b: ev.beta * rad, g: (ev.gamma || 0) * rad };
-    recu = true;
+  // projection d'un vecteur terre sur l'écran (pixels), ou null s'il est derrière
+  function projeter(m, W, Hh, f) {
+    const d = window.__cap.versEcran(m);
+    if (!d || d[2] > -0.05) return null;
+    return [W / 2 + (d[0] / -d[2]) * f, Hh / 2 - (d[1] / -d[2]) * f];
   }
-
-  // matrice appareil → terre (repère W3C : Z-X'-Y'')
-  function matrice(o) {
-    const cA = Math.cos(o.a), sA = Math.sin(o.a), cB = Math.cos(o.b), sB = Math.sin(o.b), cG = Math.cos(o.g), sG = Math.sin(o.g);
-    return [[cA * cG - sA * sB * sG, -sA * cB, cA * sG + sA * sB * cG],
-            [sA * cG + cA * sB * sG, cA * cB, sA * sG - cA * sB * cG],
-            [-cB * sG, sB, cB * cG]];
+  function dessinerLune(c, x, y, r) {
+    const g = c.createRadialGradient(x, y, r * 0.6, x, y, r * 3.2);
+    g.addColorStop(0, '#fff6d855'); g.addColorStop(1, '#fff6d800');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 3.2, 0, 2 * Math.PI); c.fill();
+    c.fillStyle = '#2b3150'; c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fill();
+    // partie éclairée : demi-disque + ellipse du terminateur
+    const k = 1 - 2 * P.f, cote = P.croissante ? 1 : -1;
+    c.fillStyle = '#fff4cf'; c.beginPath();
+    c.arc(x, y, r, -Math.PI / 2, Math.PI / 2, cote < 0);
+    c.ellipse(x, y, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, (k > 0) === (cote > 0));
+    c.fill();
   }
 
   function dessiner() {
     boucle = requestAnimationFrame(dessiner);
     const W = ciel.clientWidth, Hh = ciel.clientHeight, dpr = window.devicePixelRatio || 1;
-    if (ciel.width !== W * dpr) { ciel.width = W * dpr; ciel.height = Hh * dpr; }
+    if (ciel.width !== Math.round(W * dpr)) { ciel.width = Math.round(W * dpr); ciel.height = Math.round(Hh * dpr); }
     const now = Date.now();
     if (!M || now - calcule > 20000) {
-      calcule = now; L = lieu(); M = lune(new Date(), L.lat, L.lon);
+      calcule = now; L = lieu(); M = lune(new Date(), L.lat, L.lon); P = phase(new Date());
       const az = Math.round(M.az / rad), ht = Math.round(M.h / rad);
-      if (M.h > 0) info.innerHTML = `<b>🌙 La Lune : ${point(M.az)}</b><small>${az}° depuis le nord · ${ht}° au-dessus de l'horizon</small>`;
+      if (M.h > 0) info.innerHTML = `<b>🌙 La Lune : vers le ${point(M.az)}</b><small>${az}° depuis le nord · ${ht}° au-dessus de l'horizon · éclairée à ${Math.round(P.f * 100)} %</small>`;
       else {
         const lv = lever(new Date(), L.lat, L.lon);
         const quand = lv ? lv.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) +
@@ -16046,69 +16177,98 @@ window.MUS_FR = {"mesillat": {"0": ["L'auteur a dit : ce livre, je ne l'ai pas c
     if (!c) return;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, W, Hh);
+    if (!camera) {                                   // pas de caméra : un ciel de nuit
+      const g = c.createLinearGradient(0, 0, 0, Hh);
+      g.addColorStop(0, '#05070f'); g.addColorStop(1, '#16213f');
+      c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+    }
+    const f = (Math.max(W, Hh) / 2) / Math.tan(34 * rad);   // champ ≈ 68° sur le grand côté
+    const st = window.__cap.etat();
+    // horizon et points cardinaux
+    if (st.recu) {
+      c.strokeStyle = '#ffffff55'; c.lineWidth = 1.5; c.setLineDash([8, 8]); c.beginPath();
+      let suite = false;
+      for (let a = 0; a <= 360; a += 3) {
+        const p = projeter(vec(a * rad, 0), W, Hh, f);
+        if (!p || p[0] < -W || p[0] > 2 * W || p[1] < -Hh || p[1] > 2 * Hh) { suite = false; continue; }
+        if (suite) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]);
+        suite = true;
+      }
+      c.stroke(); c.setLineDash([]);
+      c.font = '600 15px system-ui'; c.textAlign = 'center';
+      ABR.forEach((t, i) => {
+        const p = projeter(vec(i * 45 * rad, 0), W, Hh, f);
+        if (!p || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > Hh) return;
+        c.fillStyle = i === 0 ? '#ffcf5a' : '#ffffffcc';
+        c.fillText(t, p[0], p[1] - 10);
+      });
+    }
     // viseur central
     c.strokeStyle = '#ffffffaa'; c.lineWidth = 1.5;
     c.beginPath(); c.arc(W / 2, Hh / 2, 34, 0, 2 * Math.PI); c.stroke();
     c.beginPath(); c.moveTo(W / 2 - 10, Hh / 2); c.lineTo(W / 2 + 10, Hh / 2); c.moveTo(W / 2, Hh / 2 - 10); c.lineTo(W / 2, Hh / 2 + 10); c.stroke();
-    if (!ori) return;
-    const R = matrice(ori), m = vec(M.az, M.h);
-    // direction de la Lune dans le repère de l'appareil (transposée)
-    let dx = R[0][0] * m[0] + R[1][0] * m[1] + R[2][0] * m[2];
-    let dy = R[0][1] * m[0] + R[1][1] * m[1] + R[2][1] * m[2];
-    const dz = R[0][2] * m[0] + R[1][2] * m[1] + R[2][2] * m[2];
-    // écran tourné (paysage)
-    const ang = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * rad;
-    if (ang) { const x = dx * Math.cos(ang) + dy * Math.sin(ang), y = -dx * Math.sin(ang) + dy * Math.cos(ang); dx = x; dy = y; }
+    if (!st.recu) return;
+    const d = window.__cap.versEcran(vec(M.az, M.h));
+    if (!d) return;
+    // lissage du vecteur Lune dans le repère de l'écran
+    if (!lisse) { sx = d[0]; sy = d[1]; sz = d[2]; lisse = true; }
+    else { sx += (d[0] - sx) * 0.25; sy += (d[1] - sy) * 0.25; sz += (d[2] - sz) * 0.25; }
+    const n = Math.hypot(sx, sy, sz) || 1, dx = sx / n, dy = sy / n, dz = sz / n;
     const ecart = Math.acos(Math.max(-1, Math.min(1, -dz))) / rad;   // angle entre l'axe de la caméra et la Lune
-    const f = (Hh / 2) / Math.tan(32 * rad);                        // champ vertical ≈ 64°
     const px = W / 2 + (dx / -dz) * f, py = Hh / 2 - (dy / -dz) * f;
-    const dedans = -dz > 0 && px > 20 && px < W - 20 && py > 90 && py < Hh - 70;
-    const sous = M.h <= 0;
+    const dedans = -dz > 0.05 && px > 24 && px < W - 24 && py > 100 && py < Hh - 90;
+    const sous = M.h <= 0, v = ecart < 5 && !sous;
     if (dedans) {
-      c.strokeStyle = ecart < 5 ? '#4cff8f' : (sous ? '#ffffff77' : '#ffd54a');
+      if (!sous) dessinerLune(c, px, py, 14);
+      c.strokeStyle = v ? '#4cff8f' : (sous ? '#ffffff77' : '#ffd54a');
       c.setLineDash(sous ? [6, 6] : []); c.lineWidth = 3;
-      c.beginPath(); c.arc(px, py, 26, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.arc(px, py, 28, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
       c.fillStyle = c.strokeStyle; c.font = '600 14px system-ui'; c.textAlign = 'center';
-      c.fillText(sous ? 'Lune (sous l\'horizon)' : 'Lune', px, py + 46);
+      c.fillText(sous ? 'Lune (sous l\'horizon)' : 'Lune', px, py + 48);
     } else {
       // flèche vers la Lune depuis le centre
       const t = Math.atan2(-dy, dx);
-      const r = Math.min(W, Hh) / 2 - 60, ax = W / 2 + Math.cos(t) * r, ay = Hh / 2 + Math.sin(t) * r;
+      const r = Math.min(W, Hh) / 2 - 64, ax = W / 2 + Math.cos(t) * r, ay = Hh / 2 + Math.sin(t) * r;
       c.save(); c.translate(ax, ay); c.rotate(t);
-      c.fillStyle = '#ffd54a'; c.beginPath(); c.moveTo(22, 0); c.lineTo(-14, -15); c.lineTo(-6, 0); c.lineTo(-14, 15); c.closePath(); c.fill();
+      c.fillStyle = '#ffd54a'; c.shadowColor = '#000a'; c.shadowBlur = 6;
+      c.beginPath(); c.moveTo(24, 0); c.lineTo(-14, -16); c.lineTo(-6, 0); c.lineTo(-14, 16); c.closePath(); c.fill();
       c.restore();
     }
-    const v = ecart < 5 && !sous;
     if (v && !visee && navigator.vibrate) navigator.vibrate(80);
     visee = v;
-    bas.textContent = sous ? 'La Lune est sous l\'horizon : le repère montre où elle se trouve.'
+    let txt = sous ? 'La Lune est sous l\'horizon : le repère montre où elle se trouve.'
       : v ? '✓ La Lune est dans le viseur' : (dedans ? 'Centrez le cercle jaune dans le viseur.' : 'Suivez la flèche jaune.');
+    if (!st.fiable) txt += ' · Boussole imprécise : faites un 8 avec le téléphone.';
+    bas.textContent = txt;
   }
 
   async function ouvrir() {
     page.hidden = false;
     if (typeof pushBack === 'function') pushBack('lune');
-    M = null; ori = null; absolu = false; decalIOS = null; visee = false; recu = false;
+    M = null; visee = false; lisse = false; camera = false;
     bas.textContent = 'Tenez le téléphone devant vous, écran vers vous, et suivez la flèche.';
+    await window.__cap.demarrer();
     try {
-      const DOE = window.DeviceOrientationEvent;
-      if (DOE && typeof DOE.requestPermission === 'function') await DOE.requestPermission();
-    } catch (err) {}
-    window.addEventListener('deviceorientationabsolute', onOrient, true);
-    window.addEventListener('deviceorientation', onOrient, true);
-    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('indisponible');
       flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-      video.srcObject = flux; video.play && video.play().catch(() => {});
-    } catch (err) { video.removeAttribute('src'); video.srcObject = null; }
+      video.srcObject = flux;
+      if (video.play) video.play().catch(() => {});
+      camera = true;
+    } catch (err) {
+      video.srcObject = null; camera = false;
+    }
     cancelAnimationFrame(boucle); dessiner();
-    setTimeout(() => { if (!recu && !page.hidden) bas.textContent = 'Les capteurs d\'orientation ne répondent pas : suivez la direction indiquée en haut.'; }, 3000);
+    setTimeout(() => {
+      if (page.hidden) return;
+      if (!window.__cap.etat().recu) bas.textContent = 'Les capteurs d\'orientation ne répondent pas : suivez la direction indiquée en haut.';
+      else if (!camera) bas.textContent = 'Caméra indisponible : le ciel est dessiné, suivez la flèche.';
+    }, 3000);
   }
   function fermer(viaBack) {
     if (page.hidden) return false;
     page.hidden = true;
     cancelAnimationFrame(boucle);
-    window.removeEventListener('deviceorientationabsolute', onOrient, true);
-    window.removeEventListener('deviceorientation', onOrient, true);
+    window.__cap.arreter();
     if (flux) { flux.getTracks().forEach(t => t.stop()); flux = null; }
     video.srcObject = null;
     if (!viaBack && typeof consumeBack === 'function') consumeBack();
@@ -16136,7 +16296,7 @@ window.MUS_FR = {"mesillat": {"0": ["L'auteur a dit : ce livre, je ne l'ai pas c
       return r;
     };
   }
-  window.__lune = { lune, lever, ouvrir, fermer, matrice, onOrient };
+  window.__lune = { lune, lever, phase, ouvrir, fermer };
 })();
 </script>
 <script>

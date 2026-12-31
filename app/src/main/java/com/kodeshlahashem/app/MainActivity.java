@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.webkit.GeolocationPermissions;
+import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -36,11 +37,13 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/assets/index.html";
     private static final int REQ_GEO = 42;
+    private static final int REQ_CAM = 43;
 
     private WebView web;
     private WebViewAssetLoader assets;
     private GeolocationPermissions.Callback geoCallback;
     private String geoOrigin;
+    private PermissionRequest camRequest;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -113,6 +116,21 @@ public class MainActivity extends Activity {
                         Manifest.permission.ACCESS_COARSE_LOCATION,
                         Manifest.permission.ACCESS_FINE_LOCATION}, REQ_GEO);
             }
+
+            // caméra (viseur de la Lune) : accordée seulement pour la page de l'appli
+            @Override
+            public void onPermissionRequest(PermissionRequest req) {
+                Uri o = req.getOrigin();
+                boolean video = false;
+                for (String r : req.getResources()) if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) video = true;
+                if (!video || o == null || !HOST.equals(o.getHost())) { req.deny(); return; }
+                if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    req.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+                    return;
+                }
+                camRequest = req;
+                requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAM);
+            }
         });
 
         web.setDownloadListener((url, ua, cd, mime, len) -> openOutside(Uri.parse(url)));
@@ -149,6 +167,12 @@ public class MainActivity extends Activity {
         if (code == REQ_GEO && geoCallback != null) {
             geoCallback.invoke(geoOrigin, hasGeo(), false);
             geoCallback = null;
+        }
+        if (code == REQ_CAM && camRequest != null) {
+            if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
+                camRequest.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+            else camRequest.deny();
+            camRequest = null;
         }
     }
 
