@@ -1,3 +1,4 @@
+// Appli Android קודש לה׳ : l application web est dans src/main/assets/index.html
 plugins {
     id 'com.android.application'
 }
