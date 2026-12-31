@@ -3,6 +3,7 @@ name: Fabriquer l'appli Android
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', 'store/**', 'README.md']
   workflow_dispatch:
 
 permissions:
